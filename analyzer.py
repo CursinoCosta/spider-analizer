@@ -134,8 +134,13 @@ if selected_diff != "Todas":
 st.caption(f"{len(filtered_queries)} queries encontradas com os filtros atuais.")
 
 for q in filtered_queries:
-    # A chave difficulty agora existe garantida no JSON
     diff = q.get('difficulty', 'UNKNOWN').upper()
     
-    with st.expander(f"[{q['db_id']}] [{diff}] {q['question']}", expanded=False):
+    # Extrai o ID que acabamos de injetar (com fallback caso falhe)
+    q_id = q.get('query_id', 'SEM-ID')
+    
+    # Adiciona o ID de forma destacada no título
+    titulo = f"🆔 {q_id} | [{q['db_id']}] [{diff}] {q['question']}"
+    
+    with st.expander(titulo, expanded=False):
         st.code(q['query'], language='sql')
